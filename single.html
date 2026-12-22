@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单选题练习 · 题库全部101题（答错可重选）</title>
+<style>
+* { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+body { background: linear-gradient(145deg, #eef8ff 0%, #d9e9f8 100%); min-height: 100vh; margin: 0; padding: 2rem 1rem; display: flex; justify-content: center; align-items: flex-start; }
+.quiz-container { max-width: 920px; width: 100%; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-radius: 2.5rem; box-shadow: 0 25px 40px -12px rgba(0,20,40,0.35); padding: 2rem 2rem 2.5rem; border: 1px solid rgba(255,255,255,0.7); }
+h1 { font-weight: 600; font-size: 1.8rem; margin-top: 0; margin-bottom: 0.35rem; color: #0b2b44; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+h1::before { content: "🔘"; font-size: 1.55rem; }
+.count-tag { font-size: 0.82rem; font-weight: 600; color: #2b6ca8; background: #e3f1ff; border-radius: 2rem; padding: 0.22rem 0.75rem; }
+.subtitle { color: #405d76; margin-bottom: 0.65rem; font-size: 0.95rem; border-left: 4px solid #4f9cf9; padding: 0.7rem 1rem; background: #f0f7ff; border-radius: 0 1rem 1rem 0; line-height: 1.6; }
+.source-note { color: #71859a; font-size: 0.8rem; line-height: 1.6; margin: 0 0 1.25rem 0.2rem; }
+.mode-bar { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+.mode-btn { padding: 0.55rem 1.6rem; border-radius: 2rem; border: 1.5px solid #cbdbe9; background: white; font-weight: 600; color: #20507a; cursor: pointer; transition: all 0.15s; font-size: 0.9rem; }
+.mode-btn.active { background: #2b7ed9; border-color: #2b7ed9; color: white; box-shadow: 0 4px 10px rgba(43,126,217,0.3); }
+.mode-btn:hover:not(.active) { background: #eef5fd; border-color: #8bb6e8; }
+.question-item { background: white; border-radius: 1.5rem; padding: 1.5rem 1.8rem; margin-bottom: 1.5rem; box-shadow: 0 6px 14px rgba(0,20,30,0.05); border: 1px solid #e2eaf2; }
+.question-item.correct-highlight { border-left: 6px solid #1e9e5a; border-radius: 1.5rem 0.8rem 0.8rem 1.5rem; }
+.question-item.wrong-highlight { border-left: 6px solid #d94e4e; border-radius: 1.5rem 0.8rem 0.8rem 1.5rem; }
+.question-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 1rem; color: #0a1e2e; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; line-height: 1.7; }
+.question-number { background: #4f9cf9; color: white; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.8rem; border-radius: 2rem; white-space: nowrap; }
+.options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+.option { display: flex; align-items: center; gap: 0.9rem; padding: 0.75rem 1.2rem; background: #f9fcff; border: 1.5px solid #dbe6f0; border-radius: 2rem; cursor: pointer; transition: all 0.15s; font-size: 0.95rem; color: #1c3b5a; user-select: none; line-height: 1.65; }
+.option:hover { background: #eef5fd; border-color: #8bb6e8; }
+.option input[type="radio"] { appearance: none; -webkit-appearance: none; width: 1.15rem; height: 1.15rem; border: 2px solid #abbacb; border-radius: 50%; margin: 0; flex-shrink: 0; background: white; }
+.option input[type="radio"]:checked { border-color: #2b7ed9; background: #2b7ed9; box-shadow: inset 0 0 0 3px white; }
+.option.selected { background: #e1efff; border-color: #2b7ed9; box-shadow: 0 0 0 1px #2b7ed9; }
+.option.selected.correct-option { background: #d6f0e0; border-color: #1e9e5a; box-shadow: 0 0 0 1px #1e9e5a; }
+.option.selected.correct-option input[type="radio"]:checked { border-color: #1e9e5a; background: #1e9e5a; }
+.option.selected.wrong-option { background: #ffe1e1; border-color: #d94e4e; box-shadow: 0 0 0 1px #d94e4e; }
+.option.selected.wrong-option input[type="radio"]:checked { border-color: #d94e4e; background: #d94e4e; }
+.option.locked { cursor: default; opacity: 0.9; }
+.option.locked:hover { background: inherit; border-color: inherit; }
+.option input:disabled { opacity: 0.75; }
+.opt-letter { font-weight: 600; color: #20507a; }
+.submit-single { margin-top: 0.25rem; padding: 0.58rem 1.9rem; border-radius: 2rem; border: none; background: #2b7ed9; color: white; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: background 0.15s, transform 0.1s; }
+.submit-single:hover { background: #1a5fb4; }
+.submit-single:active { transform: scale(0.98); }
+.feedback { font-size: 0.9rem; margin-top: 0.6rem; padding: 0.55rem 1rem; border-radius: 2rem; font-weight: 500; display: inline-block; line-height: 1.6; }
+.feedback.correct { background: #e2f3e9; color: #0b6e3e; }
+.feedback.wrong { background: #ffebeb; color: #a12b2b; }
+.explanation { font-size: 0.88rem; margin-top: 0.7rem; color: #3b5d7c; background: #f3f9ff; padding: 0.7rem 1.2rem; border-radius: 1.2rem; border-left: 4px solid #4f9cf9; line-height: 1.7; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 1rem; gap: 1rem; }
+.reset-btn { background: white; border: 1.5px solid #cbdbe9; padding: 0.7rem 2rem; border-radius: 3rem; font-weight: 600; color: #20507a; cursor: pointer; font-size: 0.95rem; }
+.reset-btn:hover { background: #e4effa; border-color: #7fa6cc; }
+.score-badge { background: #20507a; color: white; padding: 0.4rem 1.4rem; border-radius: 3rem; font-weight: 600; font-size: 0.9rem; }
+@media (max-width: 600px) { body { padding: 1rem 0.65rem; } .quiz-container { padding: 1.35rem 0.9rem 1.8rem; border-radius: 1.8rem; } h1 { font-size: 1.5rem; } .question-item { padding: 1.15rem 1rem; border-radius: 1.2rem; } .question-title { font-size: 1rem; } .option { padding: 0.65rem 0.9rem; font-size: 0.92rem; gap: 0.7rem; border-radius: 1.4rem; } .submit-single { width: 100%; padding: 0.72rem 1.2rem; } .feedback { border-radius: 1rem; } .explanation { border-radius: 1rem; padding: 0.7rem 0.95rem; } .toolbar { justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+<h1>单选题练习 <span class="count-tag">101题</span></h1>
+<div class="subtitle">每题只有一个正确答案。选择后点击“提交答案”：答对即锁定并显示解析；答错可重新选择再提交，得分按答对题数计入。</div>
+<div class="source-note">题目来自《精简版 客观题》的单选题部分。原文档标称100题，但题号“93”重复出现一次，实际共101题，已按原顺序重新编号。</div>
+
+<div class="mode-bar">
+<button type="button" class="mode-btn active" id="modeSeqBtn">📋 顺序出题</button>
+<button type="button" class="mode-btn" id="modeRandBtn">🔀 随机出题</button>
+</div>
+
+<div id="quizList"></div>
+<div class="toolbar">
+<button type="button" class="reset-btn" id="resetAllBtn">⟲ 重新开始</button>
+<span class="score-badge" id="scoreDisplay">得分: 0 / 101</span>
+</div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    const QUESTIONS =     [
+            {
+                    "id": 1,
+                    "sourceNumber": 1,
+                    "text": "党的二十大提出的“六个必须坚持”，是习近平新时代中国特色社会主义思想的世界观、方法论和贯穿其中的立场观点方法的重要体现。在这“六个必须坚持”中，必须坚持守正创新是（　）。",
+                    "options": [
+                            "根本价值立场",
+                            "内在精神特质",
+                            "鲜明理论品格",
+                            "重要实践要求"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P8"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P8。"
+            },
+            {
+                    "id": 2,
+                    "sourceNumber": 2,
+                    "text": "党的十八大以来，中国特色社会主义进入新时代，这是我国发展新的（　）。",
+                    "options": [
+                            "历史维度",
+                            "战略方向",
+                            "战略格局",
+                            "历史方位"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P22"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P22。"
+            },
+            {
+                    "id": 3,
+                    "sourceNumber": 3,
+                    "text": "（　）是我们党在探索中国特色社会主义道路中得出的规律性认识，是我们取得成功的最大法宝。",
+                    "options": [
+                            "党的建设",
+                            "“两个结合”",
+                            "武装斗争",
+                            "统一战线"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P4"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P4。"
+            },
+            {
+                    "id": 4,
+                    "sourceNumber": 4,
+                    "text": "习近平总结党百年来的理论创新经验，在强调坚持（　）的基础上，明确提出把马克思主义基本原理同中华优秀传统文化相结合的重大命题，这是又一次的思想解放。",
+                    "options": [
+                            "党的自我革命",
+                            "“两个大局”",
+                            "中国式现代化",
+                            "“第一个结合”"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P4"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P4。"
+            },
+            {
+                    "id": 5,
+                    "sourceNumber": 5,
+                    "text": "习近平新时代中国特色社会主义思想坚持把马克思主义基本原理同（　）相结合，用马克思主义之“矢”去射新时代中国之“的”。",
+                    "options": [
+                            "中华优秀传统文化",
+                            "中国具体实际",
+                            "社会主义初级阶段",
+                            "科学社会主义"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P5"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P5。"
+            },
+            {
+                    "id": 6,
+                    "sourceNumber": 6,
+                    "text": "习近平新时代中国特色社会主义思想坚持把马克思主义基本原理同（　）相结合，不断夯实马克思主义中国化时代化的历史基础和群众基础。",
+                    "options": [
+                            "中华优秀传统文化",
+                            "中国具体实际",
+                            "社会主义初级阶段",
+                            "科学社会主义"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P5"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P5。"
+            },
+            {
+                    "id": 7,
+                    "sourceNumber": 7,
+                    "text": "党的二十大提出的（　），是习近平新时代中国特色社会主义思想的世界观、方法论和贯穿其中的立场观点方法的重要体现。",
+                    "options": [
+                            "“十个明确”",
+                            "“十四个坚持”",
+                            "“十三个方面成就”",
+                            "“六个必须坚持”"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P6"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P6。"
+            },
+            {
+                    "id": 8,
+                    "sourceNumber": 8,
+                    "text": "中国特色社会主义最本质的特征是（　）。",
+                    "options": [
+                            "人民共同富裕",
+                            "人民当家作主",
+                            "中国共产党领导",
+                            "社会主义现代化"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P6"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P6。"
+            },
+            {
+                    "id": 9,
+                    "sourceNumber": 9,
+                    "text": "（　）是习近平新时代中国特色社会主义思想的主体内容，集中体现了这一思想体系的主要观点和基本精神，构成了这一思想体系的四梁八柱，发挥着统摄作用。",
+                    "options": [
+                            "“十个明确”",
+                            "“十四个坚持”",
+                            "“十三个方面成就”",
+                            "“六个必须坚持”"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P7"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P7。"
+            },
+            {
+                    "id": 10,
+                    "sourceNumber": 10,
+                    "text": "（　）是习近平新时代中国特色社会主义思想的重要组成部分，是在治国理政各方面作出的理论分析和政策指导，构成了新时代坚持和发展中国特色社会主义的基本方略。",
+                    "options": [
+                            "“十个明确”",
+                            "“十四个坚持”",
+                            "“十三个方面成就”",
+                            "“六个必须坚持”"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P7"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P7。"
+            },
+            {
+                    "id": 11,
+                    "sourceNumber": 11,
+                    "text": "习近平新时代中国特色社会主义思想继承和发展马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观，是马克思主义在当代中国发展的最新理论成果，开辟了（　）。",
+                    "options": [
+                            "马克思主义中国化时代化国际化新境界",
+                            "马克思主义中国化时代化新境界",
+                            "马克思主义中国化国际化新境界",
+                            "马克思主义时代化国际化新境界"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P9"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P9。"
+            },
+            {
+                    "id": 12,
+                    "sourceNumber": 12,
+                    "text": "习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化时代化（　）。",
+                    "options": [
+                            "第一次飞跃",
+                            "第二次飞跃",
+                            "第三次飞跃",
+                            "新的飞跃"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P9"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P9。"
+            },
+            {
+                    "id": 13,
+                    "sourceNumber": 13,
+                    "text": "习近平新时代中国特色社会主义思想，是全党全国各族人民为实现中华民族伟大复兴而奋斗的行动指南，是新时代党和国家事业发展的（　）。",
+                    "options": [
+                            "根本遵循",
+                            "四梁八柱",
+                            "总体布局",
+                            "战略全局"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P10"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P10。"
+            },
+            {
+                    "id": 14,
+                    "sourceNumber": 14,
+                    "text": "（　）着眼中国特色社会主义事业长远发展，把习近平新时代中国特色社会主义思想确立为党必须长期坚持的指导思想并庄严地写入党章，实现了党的指导思想的与时俱进。",
+                    "options": [
+                            "十三届全国人大一次会议",
+                            "党的十九大",
+                            "党的十八大",
+                            "党的二十大"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P9"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P9。"
+            },
+            {
+                    "id": 15,
+                    "sourceNumber": 15,
+                    "text": "新时代的伟大变革，是在以习近平同志为核心的党中央坚强领导下、在（　）指引下全党全军全国各族人民团结奋斗取得的。",
+                    "options": [
+                            "毛泽东思想",
+                            "邓小平理论",
+                            "“三个代表”重要思想及科学发展观",
+                            "习近平新时代中国特色社会主义思想"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P11"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P11。"
+            },
+            {
+                    "id": 16,
+                    "sourceNumber": 16,
+                    "text": "新时代的伟大实践充分证明，（　）是新时代党和国家事业取得历史性成就、发生历史性变革的决定性因素，是党和人民应对一切不确定性的最大确定性、最大底气、最大保证。",
+                    "options": [
+                            "“两个确立”",
+                            "“十个明确”",
+                            "“十四个坚持”",
+                            "“六个必须坚持”"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P11"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P11。"
+            },
+            {
+                    "id": 17,
+                    "sourceNumber": 17,
+                    "text": "（　）已经写在了新时代的伟大征程上、写在了全党全军全国各族人民的心坎上，必须倍加珍惜、坚定维护、长期坚持。",
+                    "options": [
+                            "“两个结合”",
+                            "“六个必须坚持”",
+                            "“两个确立”",
+                            "“十个明确”"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P11"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P11。"
+            },
+            {
+                    "id": 18,
+                    "sourceNumber": 18,
+                    "text": "以下不是学好用好习近平新时代中国特色社会主义思想的着力点的是（　）。",
+                    "options": [
+                            "坚定理想信念",
+                            "提高理论水平",
+                            "增强实践能力",
+                            "多读经典少实践"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P12-13"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P12-13。"
+            },
+            {
+                    "id": 19,
+                    "sourceNumber": 19,
+                    "text": "（　）是党和人民历经千辛万苦、付出巨大代价取得的根本成就，是实现中华民族伟大复兴的必由之路。",
+                    "options": [
+                            "改革开放",
+                            "中国特色社会主义",
+                            "社会主义现代化",
+                            "中国式现代化"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P14"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P14。"
+            },
+            {
+                    "id": 20,
+                    "sourceNumber": 20,
+                    "text": "党的十八大以来，中国特色社会主义进入新时代，这是我国发展新的（　）。",
+                    "options": [
+                            "历史维度",
+                            "战略方向",
+                            "战略格局",
+                            "历史方位"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P14"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P14。"
+            },
+            {
+                    "id": 21,
+                    "sourceNumber": 21,
+                    "text": "改革开放以来我们取得一切成绩和进步的根本原因，归结起来就是：开辟了中国特色社会主义道路，形成了中国特色社会主义理论，确立了中国特色社会主义制度，发展了中国特色社会主义文化。其中，作为根本保障的是（　）。",
+                    "options": [
+                            "中国特色社会主义道路",
+                            "中国特色社会主义理论体系",
+                            "中国特色社会主义制度",
+                            "中国特色社会主义文化"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P20"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P20。"
+            },
+            {
+                    "id": 22,
+                    "sourceNumber": 22,
+                    "text": "近代以来中国共产党矢志不渝的奋斗目标是（　）。",
+                    "options": [
+                            "社会主义现代化建设",
+                            "中国特色社会主义",
+                            "国家富强民族振兴",
+                            "实现中华民族伟大复兴"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P35"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P35。"
+            },
+            {
+                    "id": 23,
+                    "sourceNumber": 23,
+                    "text": "要把握新的伟大斗争的历史特点，（　），增强斗争本领，凝聚起全党全国各族人民的意志和力量，全力战胜一切可以预见和难以预见的风险挑战。",
+                    "options": [
+                            "坚持人民至上",
+                            "发扬斗争精神",
+                            "坚持马克思主义",
+                            "坚定初心使命"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P33"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P33。"
+            },
+            {
+                    "id": 24,
+                    "sourceNumber": 24,
+                    "text": "（　）是国家的生命线、人民的幸福线。",
+                    "options": [
+                            "党的基本路线",
+                            "党的基本方略",
+                            "党的基本理论",
+                            "党的群众路线"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P30"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P30。"
+            },
+            {
+                    "id": 25,
+                    "sourceNumber": 25,
+                    "text": "一百年来，中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造，归结起来就是一个主题（　）。",
+                    "options": [
+                            "建立新中国",
+                            "追求共同富裕",
+                            "实现中华民族伟大复兴",
+                            "实现人民对美好生活的向往"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P36"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P36。"
+            },
+            {
+                    "id": 26,
+                    "sourceNumber": 26,
+                    "text": "马克思主义的本质属性和鲜明品格是（　）。",
+                    "options": [
+                            "实事求是",
+                            "科学社会主义",
+                            "实践",
+                            "人民性"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P74"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P74。"
+            },
+            {
+                    "id": 27,
+                    "sourceNumber": 27,
+                    "text": "发展是党执政兴国的第一要务。发展的出发点和落脚点是（　）。",
+                    "options": [
+                            "满足人民对美好生活的新期待",
+                            "不断实现理论和实践上的创新突破",
+                            "完善中国特色社会主义制度",
+                            "推进国家治理体系和治理能力的现代化"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P88"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P88。"
+            },
+            {
+                    "id": 28,
+                    "sourceNumber": 28,
+                    "text": "推进国家治理体系和治理能力现代化，必须坚定中国特色社会主义（　）。",
+                    "options": [
+                            "道路自信",
+                            "理论自信",
+                            "制度自信",
+                            "文化自信"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P98"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P98。"
+            },
+            {
+                    "id": 29,
+                    "sourceNumber": 29,
+                    "text": "党的二十大报告指出，到2035年，我国发展的总体目标包括建成教育强国、（　）、人才强国、文化强国、体育强国、健康中国，国家文化软实力显著增强。",
+                    "options": [
+                            "科技强国",
+                            "网络强国",
+                            "质量强国",
+                            "航天强国"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P40"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P40。"
+            },
+            {
+                    "id": 30,
+                    "sourceNumber": 30,
+                    "text": "中国式现代化区别于西方现代化的显著标志是（　）。",
+                    "options": [
+                            "人口规模巨大的现代化",
+                            "全体人民共同富裕的现代化",
+                            "物质文明和精神文明相协调的现代化",
+                            "人与自然和谐共生的现代化"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P45"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P45。"
+            },
+            {
+                    "id": 31,
+                    "sourceNumber": 31,
+                    "text": "要把（　）摆在国家发展全局的突出位置，顺应时代发展要求，不断开辟发展新领域新赛道，不断塑造发展新动能新优势。",
+                    "options": [
+                            "绿色",
+                            "开放",
+                            "创新",
+                            "教育"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P52"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P52。"
+            },
+            {
+                    "id": 32,
+                    "sourceNumber": 32,
+                    "text": "（　）是中华民族精神之魂，是我们立党立国的重要原则。",
+                    "options": [
+                            "实事求是",
+                            "人民至上",
+                            "独立自主",
+                            "改革创新"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P52"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P52。"
+            },
+            {
+                    "id": 33,
+                    "sourceNumber": 33,
+                    "text": "（　）是中国共产党和中国人民最显著的精神标识，是中国人民创造历史伟业的必由之路。",
+                    "options": [
+                            "党的领导",
+                            "团结奋斗",
+                            "顽强拼搏",
+                            "中国特色社会主义"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P53"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P53。"
+            },
+            {
+                    "id": 34,
+                    "sourceNumber": 34,
+                    "text": "中国特色社会主义最本质的特征是（　）。",
+                    "options": [
+                            "人民代表大会制度",
+                            "政治协商制度",
+                            "中国共产党领导",
+                            "社会主义制度"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P57"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P57。"
+            },
+            {
+                    "id": 35,
+                    "sourceNumber": 35,
+                    "text": "发展教育的根本尺度是（　）。",
+                    "options": [
+                            "社会需要",
+                            "国家需要",
+                            "人民满意",
+                            "岗位满意"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P144"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P144。"
+            },
+            {
+                    "id": 36,
+                    "sourceNumber": 36,
+                    "text": "历史和现实都证明，中国人民和中华民族之所以能够扭转近代以后的历史命运，取得今天的伟大成就，最根本的是有（　）。",
+                    "options": [
+                            "中国共产党的坚强领导",
+                            "中华人民共和国的成立",
+                            "坚持改革开放",
+                            "坚持社会主义道路"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P58"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P58。"
+            },
+            {
+                    "id": 37,
+                    "sourceNumber": 37,
+                    "text": "（　）是实现中华民族伟大复兴的根本保证。",
+                    "options": [
+                            "中国共产党领导",
+                            "新民主主义革命的胜利",
+                            "坚持和发展中国特色社会主义",
+                            "坚持改革开放"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P59"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P59。"
+            },
+            {
+                    "id": 38,
+                    "sourceNumber": 38,
+                    "text": "中国特色社会主义的最大优势是（　）。",
+                    "options": [
+                            "中国共产党领导",
+                            "多党合作和政治协商制度",
+                            "人民代表大会制度",
+                            "基层群众自治制度"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P59"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P59。"
+            },
+            {
+                    "id": 39,
+                    "sourceNumber": 39,
+                    "text": "中国共产党以（　）作为行动指南，在实践中不断推进马克思主义中国化时代化，为坚持和完善中国特色社会主义制度提供强大理论优势。",
+                    "options": [
+                            "科学社会主义",
+                            "马克思主义",
+                            "毛泽东思想",
+                            "列宁主义"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P59"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P59。"
+            },
+            {
+                    "id": 40,
+                    "sourceNumber": 40,
+                    "text": "（　）是我们党坚如磐石、坚不可摧的力量根基，全面加强党的领导大大增强了党同人民群众的血肉联系，人民群众更加紧密团结在党的周围，党的优良传统得到更好发挥，党联系群众、组织群众、动员群众的能力不断提高。",
+                    "options": [
+                            "政治领导力",
+                            "思想引领力",
+                            "群众组织力",
+                            "社会号召力"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P62"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P62。"
+            },
+            {
+                    "id": 41,
+                    "sourceNumber": 41,
+                    "text": "制度优势是一个政党、一个国家的最大优势。坚定中国特色社会主义制度自信，首先要（　）。",
+                    "options": [
+                            "坚定对社会主义基本经济制度的自信",
+                            "坚定对中国特色社会主义政治制度的自信",
+                            "坚定对中国传统文化的自信",
+                            "坚定对马克思主义立场观点方法的自信"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P158"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P158。"
+            },
+            {
+                    "id": 42,
+                    "sourceNumber": 42,
+                    "text": "在当今中国，最高政治领导力量是（　）。",
+                    "options": [
+                            "全国人民代表大会",
+                            "中国共产党",
+                            "中国人民政治协商会议",
+                            "无产阶级"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P63"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P63。"
+            },
+            {
+                    "id": 43,
+                    "sourceNumber": 43,
+                    "text": "中国共产党是我国最高政治领导力量，（　）在我国国家政治制度体系中居于统领地位。",
+                    "options": [
+                            "人民代表大会制度",
+                            "党章",
+                            "党的领导制度",
+                            "我国国家性质和政治制度体系"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P64"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P64。"
+            },
+            {
+                    "id": 44,
+                    "sourceNumber": 44,
+                    "text": "习近平指出：“在国家治理体系的大棋局中，（　）是坐镇中军帐的‘帅’，车马炮各展其长，一盘棋大局分明。”",
+                    "options": [
+                            "党中央",
+                            "人民群众",
+                            "党代会",
+                            "全国人民代表大会"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P64"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P64。"
+            },
+            {
+                    "id": 45,
+                    "sourceNumber": 45,
+                    "text": "事在四方，要在中央。（　）是党的领导的最高原则，是党保持团结统一和强大战斗力、不断取得胜利的关键所在。",
+                    "options": [
+                            "党的全面领导",
+                            "党的一元化领导",
+                            "党中央集中统一领导",
+                            "党中央全面领导"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P66"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P66。"
+            },
+            {
+                    "id": 46,
+                    "sourceNumber": 46,
+                    "text": "（　）是一个成熟的马克思主义执政党的重大建党原则。",
+                    "options": [
+                            "两个确立",
+                            "党的政治建设",
+                            "中国特色社会主义理论体系",
+                            "维护党中央权威和集中统一领导"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P67"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P67。"
+            },
+            {
+                    "id": 47,
+                    "sourceNumber": 47,
+                    "text": "中国共产党是以（　）为根本组织原则和领导制度的马克思主义政党。",
+                    "options": [
+                            "总统共和制",
+                            "民主集中制",
+                            "议会共和制",
+                            "元首制"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P68"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P68。"
+            },
+            {
+                    "id": 48,
+                    "sourceNumber": 48,
+                    "text": "解决民生问题的总钥匙是（　）。",
+                    "options": [
+                            "保障",
+                            "扶贫",
+                            "创新",
+                            "发展"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P228"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P228。"
+            },
+            {
+                    "id": 49,
+                    "sourceNumber": 49,
+                    "text": "（　）是党的领导核心地位的必然反映和内在要求，明确了我国政治生活的领导关系、领导主体、领导对象，是中国特色社会主义制度体系的核心，是国家治理体系和治理能力现代化的关键，发挥着提纲挈领、无可替代的作用。",
+                    "options": [
+                            "党的领导制度",
+                            "党的领导地位",
+                            "民主集中制",
+                            "人民代表大会制度"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P70"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P70。"
+            },
+            {
+                    "id": 50,
+                    "sourceNumber": 50,
+                    "text": "（　）是加强党的全面领导的制度安排，是实现党的全面领导的直接体现。",
+                    "options": [
+                            "民主集中制",
+                            "人民代表大会制度",
+                            "维护党中央权威",
+                            "党中央对重大工作的领导体制"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P70"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P70。"
+            },
+            {
+                    "id": 51,
+                    "sourceNumber": 51,
+                    "text": "生态环境变化直接影响文明的兴衰演替。生态环境问题归根到底是（　）。",
+                    "options": [
+                            "政府与市场的关系问题",
+                            "人与社会的关系问题",
+                            "人与人的关系问题",
+                            "经济发展方式和生活方式问题"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P248"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P248。"
+            },
+            {
+                    "id": 52,
+                    "sourceNumber": 52,
+                    "text": "坚持和加强党的全面领导，必须健全（　），发挥党在各种组织中总揽全局、协调各方的领导核心作用。",
+                    "options": [
+                            "党的全面领导制度",
+                            "党代会制度",
+                            "民主集中制",
+                            "人民代表大会制度"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P71"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P71。"
+            },
+            {
+                    "id": 53,
+                    "sourceNumber": 53,
+                    "text": "习近平总书记在讲话中指出：“我国社会主义政治制度优越性的一个突出特点是党总揽全局、协调各方的领导核心作用，形象地说是‘众星捧月’，这个‘月’就是（　）。”",
+                    "options": [
+                            "人民群众",
+                            "党中央",
+                            "国务院",
+                            "中国共产党"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P71"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P71。"
+            },
+            {
+                    "id": 54,
+                    "sourceNumber": 54,
+                    "text": "坚持党对人民军队绝对领导的根本制度和根本实现形式是（　）。",
+                    "options": [
+                            "支部建在连上",
+                            "政治委员制",
+                            "军委主席负责制",
+                            "首长分工负责制"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P287"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P287。"
+            },
+            {
+                    "id": 55,
+                    "sourceNumber": 55,
+                    "text": "（　）是新时代全面深化改革开放的思想前提。",
+                    "options": [
+                            "实事求是",
+                            "解放思想",
+                            "开拓创新",
+                            "贯彻新发展理念"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P97"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P97。"
+            },
+            {
+                    "id": 56,
+                    "sourceNumber": 56,
+                    "text": "全面深化改革的总目标是（　）。",
+                    "options": [
+                            "推进国家治理体系和治理能力现代化",
+                            "完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化",
+                            "进一步解放思想、发展社会生产力",
+                            "赋予社会主义新的生机活力，推进国家治理体系和治理能力现代化"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P98"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P98。"
+            },
+            {
+                    "id": 57,
+                    "sourceNumber": 57,
+                    "text": "中国特色社会主义制度是在（　）中不断完善的。",
+                    "options": [
+                            "科学发展",
+                            "实践",
+                            "深化改革",
+                            "扩大开放"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P99"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P99。"
+            },
+            {
+                    "id": 58,
+                    "sourceNumber": 58,
+                    "text": "（　）是运用国家制度管理国家各方面事务的能力。",
+                    "options": [
+                            "治理能力",
+                            "治理体系",
+                            "管理能力",
+                            "协调能力"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P100"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P100。"
+            },
+            {
+                    "id": 59,
+                    "sourceNumber": 59,
+                    "text": "中国特色社会主义制度和国家治理体系是在中国的社会土壤中生长起来的，是以（　）指导我国制度建设实践的成果，是经过革命、建设、改革长期探索形成的，凝结着党和人民的智慧，具有深厚的理论渊源、历史基础、文化底蕴和现实依据。",
+                    "options": [
+                            "社会主义",
+                            "中国特色社会主义",
+                            "马克思主义",
+                            "毛泽东思想"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P100"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P100。"
+            },
+            {
+                    "id": 60,
+                    "sourceNumber": 60,
+                    "text": "推进国家治理体系和治理能力现代化，必须（　）。",
+                    "options": [
+                            "解决好制度模式选择问题",
+                            "更好发挥中国特色社会主义制度优势",
+                            "解决好价值体系问题",
+                            "改变中国特色社会主义制度"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P101"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P101。"
+            },
+            {
+                    "id": 61,
+                    "sourceNumber": 61,
+                    "text": "（　）是经济社会发展的强大动力。",
+                    "options": [
+                            "改革",
+                            "发展",
+                            "稳定",
+                            "革命"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P103"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P103。"
+            },
+            {
+                    "id": 62,
+                    "sourceNumber": 62,
+                    "text": "（　）是解决一切经济社会问题的关键。",
+                    "options": [
+                            "改革",
+                            "发展",
+                            "创新",
+                            "稳定"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P103"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P103。"
+            },
+            {
+                    "id": 63,
+                    "sourceNumber": 63,
+                    "text": "（　）是改革发展的前提。",
+                    "options": [
+                            "创新",
+                            "改革",
+                            "发展",
+                            "稳定"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P103"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P103。"
+            },
+            {
+                    "id": 64,
+                    "sourceNumber": 64,
+                    "text": "（　）是新时代坚持和发展中国特色社会主义的根本动力。",
+                    "options": [
+                            "全面深化改革开放",
+                            "全面建成小康社会",
+                            "新发展理念",
+                            "保障和改善民生"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P105"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P105。"
+            },
+            {
+                    "id": 65,
+                    "sourceNumber": 65,
+                    "text": "（　）是推动人类社会发展最活跃最具有革命性的因素。",
+                    "options": [
+                            "经济基础",
+                            "生产力",
+                            "生产关系",
+                            "上层建筑"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P105"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P105。"
+            },
+            {
+                    "id": 66,
+                    "sourceNumber": 66,
+                    "text": "（　）是推进党和人民事业发展的必然要求。",
+                    "options": [
+                            "人民当家作主",
+                            "坚持依法治国",
+                            "坚持党的领导",
+                            "改革开放永无止境"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P106"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P106。"
+            },
+            {
+                    "id": 67,
+                    "sourceNumber": 67,
+                    "text": "关于实施乡村振兴战略，下列说法不正确的是（　）。",
+                    "options": [
+                            "产业兴旺、生态宜居、乡风文明、治理有效、生活富裕是总要求",
+                            "农业农村现代化是总目标",
+                            "坚持农业农村优先发展是总方针",
+                            "建立健全城乡融合发展体制机制和政策体系是政治保障"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P131"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P131。"
+            },
+            {
+                    "id": 68,
+                    "sourceNumber": 68,
+                    "text": "以城市群、都市圈为依托构建大中小城市协调发展格局，推进以（　）为重要载体的城镇化建设。",
+                    "options": [
+                            "都市",
+                            "县城",
+                            "乡镇",
+                            "农村"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P133"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P133。"
+            },
+            {
+                    "id": 69,
+                    "sourceNumber": 69,
+                    "text": "必须坚持（　）是第一生产力。",
+                    "options": [
+                            "人才",
+                            "资源",
+                            "科学技术",
+                            "环境"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P136"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P136。"
+            },
+            {
+                    "id": 70,
+                    "sourceNumber": 70,
+                    "text": "人才强国战略，就是要牢固树立（　）是第一资源的理念。",
+                    "options": [
+                            "知识",
+                            "人才资源",
+                            "教育",
+                            "创造"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P138"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P138。"
+            },
+            {
+                    "id": 71,
+                    "sourceNumber": 71,
+                    "text": "科教兴国是我国的（　）。",
+                    "options": [
+                            "基本国策",
+                            "基本政策",
+                            "基本路线",
+                            "基本战略"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P138"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P138。"
+            },
+            {
+                    "id": 72,
+                    "sourceNumber": 72,
+                    "text": "创新驱动发展战略，就是要坚持（　）是第一动力。",
+                    "options": [
+                            "科技",
+                            "人才",
+                            "创新",
+                            "党的领导"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P139"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P139。"
+            },
+            {
+                    "id": 73,
+                    "sourceNumber": 73,
+                    "text": "（　）是推动党和国家各项事业发展的重要先手棋。",
+                    "options": [
+                            "教育优先发展",
+                            "科技创新",
+                            "文化自信",
+                            "人才培养"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P139"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P139。"
+            },
+            {
+                    "id": 74,
+                    "sourceNumber": 74,
+                    "text": "人民民主是（　）的应有之义。",
+                    "options": [
+                            "全面建设社会主义现代化国家",
+                            "建设社会主义文化强国",
+                            "建设法治中国",
+                            "坚持党的全面领导"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P159"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P159。"
+            },
+            {
+                    "id": 75,
+                    "sourceNumber": 75,
+                    "text": "（　）是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。",
+                    "options": [
+                            "道路自信",
+                            "制度自信",
+                            "文化自信",
+                            "理论自信"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P202"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P202。"
+            },
+            {
+                    "id": 76,
+                    "sourceNumber": 76,
+                    "text": "社会主义生产的根本目的是（　）。",
+                    "options": [
+                            "解放生产力",
+                            "提高经济水平",
+                            "推进社会治理现代化",
+                            "增进民生福祉"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P225"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P225。"
+            },
+            {
+                    "id": 77,
+                    "sourceNumber": 77,
+                    "text": "（　）是解决民生问题的“总钥匙”。",
+                    "options": [
+                            "稳定",
+                            "发展",
+                            "经济",
+                            "就业"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P228"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P228。"
+            },
+            {
+                    "id": 78,
+                    "sourceNumber": 78,
+                    "text": "（　）关系国家长治久安、社会安定有序、人民安居乐业。",
+                    "options": [
+                            "社会稳定",
+                            "社会治理",
+                            "人民幸福",
+                            "经济繁荣"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P235"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P235。"
+            },
+            {
+                    "id": 79,
+                    "sourceNumber": 79,
+                    "text": "（　）提出：要像保护眼睛一样保护生态环境，像对待生命一样对待生态环境。",
+                    "options": [
+                            "邓小平",
+                            "江泽民",
+                            "胡锦涛",
+                            "习近平"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P242"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P242。"
+            },
+            {
+                    "id": 80,
+                    "sourceNumber": 80,
+                    "text": "（　）是工业文明发展到一定阶段的产物。",
+                    "options": [
+                            "农业文明",
+                            "中华文明",
+                            "生态文明",
+                            "工业文明"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P243"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P243。"
+            },
+            {
+                    "id": 81,
+                    "sourceNumber": 81,
+                    "text": "“天地与我并生，而万物与我为一”的“天人合一”思想，代表着我们祖先对处理（　）关系的重要认识。",
+                    "options": [
+                            "天与地",
+                            "人与自然",
+                            "人与社会",
+                            "人与人"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P243"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P243。"
+            },
+            {
+                    "id": 82,
+                    "sourceNumber": 82,
+                    "text": "生态环境问题归根到底是（　）和生活方式问题。",
+                    "options": [
+                            "经济发展方式",
+                            "生产方式",
+                            "治理方式",
+                            "生存方式"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P244"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P244。"
+            },
+            {
+                    "id": 83,
+                    "sourceNumber": 83,
+                    "text": "处理好绿水青山和金山银山的关系，关键在人，关键在（　）。",
+                    "options": [
+                            "效益",
+                            "钱",
+                            "思路",
+                            "高质量发展"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P245"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P245。"
+            },
+            {
+                    "id": 84,
+                    "sourceNumber": 84,
+                    "text": "习近平指出：（　）是最公平的公共产品，是最普惠的民生福祉。",
+                    "options": [
+                            "一带一路",
+                            "法律面前人人平等",
+                            "良好的生态环境",
+                            "按劳分配"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P246"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P246。"
+            },
+            {
+                    "id": 85,
+                    "sourceNumber": 85,
+                    "text": "优化国土空间开发布局，严守（　）、环境质量底线、资源利用上线三条红线，以国家重点生态功能区为支撑，实施全国重要生态系统保护和修复重大工程，筑牢国家生态安全屏障。",
+                    "options": [
+                            "耕地红线",
+                            "粮食红线",
+                            "城镇开发边界",
+                            "生态保护红线"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P247"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P247。"
+            },
+            {
+                    "id": 86,
+                    "sourceNumber": 86,
+                    "text": "（　）是全面建设社会主义现代化国家的重要目标，也是满足人民日益增长的优美生态环境需要的必然要求。",
+                    "options": [
+                            "依法治国",
+                            "建设美丽中国",
+                            "共同富裕",
+                            "建设文化强国"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P248"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P248。"
+            },
+            {
+                    "id": 87,
+                    "sourceNumber": 87,
+                    "text": "绿色发展是新发展理念的重要内容，是（　）的一场深刻革命。",
+                    "options": [
+                            "发展观",
+                            "生态观",
+                            "生活观",
+                            "生产观"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P248"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P248。"
+            },
+            {
+                    "id": 88,
+                    "sourceNumber": 88,
+                    "text": "调整优化经济结构是从源头推动发展方式绿色转型的重要任务，要抓住（　）这个关键。",
+                    "options": [
+                            "经济结构转型",
+                            "生产方式转型",
+                            "产业结构调整",
+                            "生产模式调整"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P249"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P249。"
+            },
+            {
+                    "id": 89,
+                    "sourceNumber": 89,
+                    "text": "新时代强军目标的核心是（　）。",
+                    "options": [
+                            "听党指挥",
+                            "能打胜仗",
+                            "作风优良",
+                            "全面建成世界一流军队"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P283"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P283。"
+            },
+            {
+                    "id": 90,
+                    "sourceNumber": 90,
+                    "text": "（　）是灵魂，决定军队建设的政治方向。",
+                    "options": [
+                            "听党指挥",
+                            "能打胜仗",
+                            "作风优良",
+                            "纪律严明"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P283"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P283。"
+            },
+            {
+                    "id": 91,
+                    "sourceNumber": 91,
+                    "text": "（　）是人民军队的鲜明特色和政治优势，也是人民军队战无不胜、攻无不克的重要保证。",
+                    "options": [
+                            "能打胜仗",
+                            "军民情谊",
+                            "听党指挥",
+                            "作风优良"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P284"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P284。"
+            },
+            {
+                    "id": 92,
+                    "sourceNumber": 92,
+                    "text": "坚持（　）是人民军队永远不变的军魂。",
+                    "options": [
+                            "全心全意为人民服务",
+                            "强军目标",
+                            "人民至上",
+                            "党对人民军队的绝对领导"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P283"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P283。"
+            },
+            {
+                    "id": 93,
+                    "sourceNumber": 93,
+                    "text": "“一国两制”是一个完整的概念。“一国”是实行“两制”的（　），“两制”从属和派生于“一国”并统一于“一国”之内。",
+                    "options": [
+                            "目标和原则",
+                            "前提和基础",
+                            "方向和路径",
+                            "结果和目标"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P299"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P299。"
+            },
+            {
+                    "id": 94,
+                    "sourceNumber": 93,
+                    "text": "坚持以（　）为原则推动“一带一路”建设。",
+                    "options": [
+                            "平等协商",
+                            "互利共赢",
+                            "共商共建",
+                            "共商共建共享"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P316"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P316。"
+            },
+            {
+                    "id": 95,
+                    "sourceNumber": 94,
+                    "text": "（　）是中国共产党的一个创举，也是中国外交的力量源泉。",
+                    "options": [
+                            "和平外交",
+                            "经济外交",
+                            "大国外交",
+                            "人民外交"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P327"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P327。"
+            },
+            {
+                    "id": 96,
+                    "sourceNumber": 95,
+                    "text": "（　）就是要坚定理想信念宗旨，自觉抵御各种腐朽思想侵蚀，提高政治免疫力，清除一切侵蚀党的健康肌体的病毒。",
+                    "options": [
+                            "自我净化",
+                            "自我完善",
+                            "自我革新",
+                            "自我提高"
+                    ],
+                    "answer": 0,
+                    "answerLetter": "A",
+                    "pages": [
+                            "P357"
+                    ],
+                    "explanation": "正确答案：A。教材参考页码：P357。"
+            },
+            {
+                    "id": 97,
+                    "sourceNumber": 96,
+                    "text": "明确全面从严治党的战略方针，提出新时代党的建设总要求，全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设，把（　）贯穿其中，深入推进反腐败斗争，落实管党治党政治责任，以伟大自我革命引领伟大社会革命。",
+                    "options": [
+                            "战斗性建设",
+                            "制度建设",
+                            "经济建设",
+                            "社会建设"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P362"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P362。"
+            },
+            {
+                    "id": 98,
+                    "sourceNumber": 97,
+                    "text": "（　）是我们党作为马克思主义政党的根本要求。",
+                    "options": [
+                            "经济建设",
+                            "社会建设",
+                            "作风建设",
+                            "旗帜鲜明讲政治"
+                    ],
+                    "answer": 3,
+                    "answerLetter": "D",
+                    "pages": [
+                            "P345"
+                    ],
+                    "explanation": "正确答案：D。教材参考页码：P345。"
+            },
+            {
+                    "id": 99,
+                    "sourceNumber": 98,
+                    "text": "党的作风建设的核心是（　）。",
+                    "options": [
+                            "壮大组织",
+                            "长期执政",
+                            "保持党同人民群众的血肉联系",
+                            "保持战斗力"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P349"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P349。"
+            },
+            {
+                    "id": 100,
+                    "sourceNumber": 99,
+                    "text": "（　）是管党治党的“戒尺”，也是党员干部约束自身行为的标准和遵循。",
+                    "options": [
+                            "党风",
+                            "纪律",
+                            "战斗力",
+                            "党性"
+                    ],
+                    "answer": 1,
+                    "answerLetter": "B",
+                    "pages": [
+                            "P348"
+                    ],
+                    "explanation": "正确答案：B。教材参考页码：P348。"
+            },
+            {
+                    "id": 101,
+                    "sourceNumber": 100,
+                    "text": "（　）是永葆党的肌体健康的生命之源，在党和国家各种监督形式中是最根本的、第一位的。",
+                    "options": [
+                            "强化思想建设",
+                            "坚持和完善党和国家监督体系",
+                            "党内监督",
+                            "强化党的纪律"
+                    ],
+                    "answer": 2,
+                    "answerLetter": "C",
+                    "pages": [
+                            "P350-351"
+                    ],
+                    "explanation": "正确答案：C。教材参考页码：P350-351。"
+            }
+    ];
+
+    let mode = 'seq';
+    let displayOrder = [];
+    const selectedAnswers = {};
+    const answered = {};
+    const lastWrong = {};
+
+    const quizListEl = document.getElementById('quizList');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const seqBtn = document.getElementById('modeSeqBtn');
+    const randBtn = document.getElementById('modeRandBtn');
+    const resetBtn = document.getElementById('resetAllBtn');
+
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function(ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
+    function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+    }
+
+    function buildDisplayOrder() {
+        displayOrder = mode === 'seq' ? QUESTIONS.map(function(q) { return q.id; }) : shuffle(QUESTIONS.map(function(q) { return q.id; }));
+    }
+
+    function getDisplayQuestions() {
+        return displayOrder.map(function(id) { return QUESTIONS.find(function(q) { return q.id === id; }); }).filter(Boolean);
+    }
+
+    function renderQuestion(q, displayIdx) {
+        const selected = selectedAnswers[q.id];
+        const isAnswered = !!answered[q.id];
+        const isWrong = !!lastWrong[q.id];
+
+        let optionsHtml = '';
+        q.options.forEach(function(optText, optIdx) {
+            const letter = String.fromCharCode(65 + optIdx);
+            let optionClass = 'option';
+            const checked = selected === optIdx;
+            if (isAnswered) {
+                if (checked) {
+                    optionClass += ' selected correct-option locked';
+                }
+            } else if (isWrong && checked) {
+                optionClass += ' selected wrong-option';
+            } else if (checked) {
+                optionClass += ' selected';
+            }
+            optionsHtml += '<label class="' + optionClass + '" data-option-index="' + optIdx + '">' +
+                '<input type="radio" name="q-' + q.id + '" value="' + optIdx + '" data-question-id="' + q.id + '"' + (checked ? ' checked' : '') + (isAnswered ? ' disabled' : '') + '>' +
+                '<span class="opt-letter">' + letter + '.</span><span>' + escapeHtml(optText) + '</span></label>';
+        });
+
+        const submitHtml = isAnswered ? '' : '<button type="button" class="submit-single" data-question-id="' + q.id + '">提交答案</button>';
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+            feedbackHtml = '<div class="feedback correct">✓ 回答正确！</div>';
+        } else if (isWrong) {
+            feedbackHtml = '<div class="feedback wrong">✗ 回答错误，请重新选择一个选项后再提交。</div>';
+        }
+
+        const explanationHtml = isAnswered ? '<div class="explanation">' + escapeHtml(q.explanation || '') + '</div>' : '';
+        const cardClass = 'question-item' + (isAnswered ? ' correct-highlight' : isWrong ? ' wrong-highlight' : '');
+
+        return '<div class="' + cardClass + '" data-question-id="' + q.id + '">' +
+            '<div class="question-title"><span class="question-number">第 ' + (displayIdx + 1) + ' 题</span><span>' + escapeHtml(q.text) + '</span></div>' +
+            '<div class="options" role="radiogroup" aria-label="第 ' + (displayIdx + 1) + ' 题选项">' + optionsHtml + '</div>' +
+            submitHtml + feedbackHtml + explanationHtml + '</div>';
+    }
+
+    function renderAll() {
+        const list = getDisplayQuestions();
+        quizListEl.innerHTML = list.map(function(q, idx) { return renderQuestion(q, idx); }).join('');
+        updateScoreDisplay();
+    }
+
+    function updateScoreDisplay() {
+        scoreDisplay.textContent = '得分: ' + Object.keys(answered).length + ' / ' + QUESTIONS.length;
+    }
+
+    function replaceQuestionCard(questionId) {
+        const q = QUESTIONS.find(function(item) { return item.id === questionId; });
+        if (!q) return;
+        const oldCard = quizListEl.querySelector('.question-item[data-question-id="' + questionId + '"]');
+        if (!oldCard) return;
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = renderQuestion(q, displayOrder.indexOf(questionId));
+        oldCard.replaceWith(wrapper.firstElementChild);
+    }
+
+    function resetAll() {
+        Object.keys(selectedAnswers).forEach(function(k) { delete selectedAnswers[k]; });
+        Object.keys(answered).forEach(function(k) { delete answered[k]; });
+        Object.keys(lastWrong).forEach(function(k) { delete lastWrong[k]; });
+        buildDisplayOrder();
+        renderAll();
+    }
+
+    function switchMode(newMode) {
+        if (mode === newMode) return;
+        mode = newMode;
+        seqBtn.classList.toggle('active', mode === 'seq');
+        randBtn.classList.toggle('active', mode === 'rand');
+        resetAll();
+    }
+
+    quizListEl.addEventListener('change', function(e) {
+        const input = e.target.closest('input[type="radio"][data-question-id]');
+        if (!input) return;
+        const questionId = parseInt(input.dataset.questionId, 10);
+        if (answered[questionId]) return;
+        selectedAnswers[questionId] = parseInt(input.value, 10);
+        delete lastWrong[questionId];
+        replaceQuestionCard(questionId);
+    });
+
+    quizListEl.addEventListener('click', function(e) {
+        const submitBtn = e.target.closest('.submit-single');
+        if (!submitBtn) return;
+        const questionId = parseInt(submitBtn.dataset.questionId, 10);
+        const q = QUESTIONS.find(function(item) { return item.id === questionId; });
+        if (!q || answered[questionId]) return;
+        const selected = selectedAnswers[questionId];
+        if (typeof selected !== 'number') {
+            window.alert('请先选择一个选项');
+            return;
+        }
+        if (selected === q.answer) {
+            answered[questionId] = true;
+            delete lastWrong[questionId];
+        } else {
+            lastWrong[questionId] = true;
+        }
+        replaceQuestionCard(questionId);
+        updateScoreDisplay();
+    });
+
+    resetBtn.addEventListener('click', function() {
+        resetAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    seqBtn.addEventListener('click', function() { switchMode('seq'); });
+    randBtn.addEventListener('click', function() { switchMode('rand'); });
+
+    buildDisplayOrder();
+    renderAll();
+})();
+</script>
+</body>
+</html>
