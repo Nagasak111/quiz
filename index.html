@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>答题练习 · 单选题 / 多选题</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding: 2rem 1rem; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #eef8ff 0%, #d9e9f8 100%); color: #12314a; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.home { width: 100%; max-width: 760px; background: rgba(255,255,255,.96); border: 1px solid rgba(255,255,255,.8); border-radius: 2rem; box-shadow: 0 25px 40px -12px rgba(0,20,40,.3); padding: 2.2rem 2rem 2.4rem; }
+.eyebrow { color: #2b7ed9; font-size: .82rem; font-weight: 700; letter-spacing: .12em; margin: 0 0 .45rem; }
+h1 { margin: 0 0 .55rem; font-size: 1.9rem; color: #0b2b44; }
+.intro { margin: 0 0 1.5rem; color: #506b83; line-height: 1.7; font-size: .96rem; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #f8fbff; border: 1.5px solid #d9e7f3; border-radius: 1.4rem; padding: 1.35rem 1.3rem; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.card:hover { transform: translateY(-2px); border-color: #6aa8e8; box-shadow: 0 12px 24px -14px rgba(25,88,148,.55); }
+.icon { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .9rem; font-weight: 700; font-size: 1.2rem; margin-bottom: .8rem; }
+.single .icon { background: #e3f1ff; color: #1f6fc9; }
+.multi .icon { background: #e7f6ee; color: #178650; }
+.card h2 { margin: 0 0 .35rem; font-size: 1.2rem; color: #0b2b44; }
+.card p { margin: 0 0 1rem; color: #58738b; font-size: .9rem; line-height: 1.65; flex: 1; }
+.go { font-weight: 600; font-size: .92rem; color: #1f6fc9; }
+.multi .go { color: #178650; }
+.foot { margin: 1.25rem 0 0; color: #8396a9; font-size: .8rem; line-height: 1.7; }
+@media (max-width: 560px) { body { padding: 1rem .75rem; } .home { padding: 1.6rem 1.1rem 1.8rem; border-radius: 1.6rem; } h1 { font-size: 1.6rem; } .cards { grid-template-columns: 1fr; } .card { padding: 1.15rem; } }
+</style>
+</head>
+<body>
+<main class="home">
+<p class="eyebrow">QUIZ PRACTICE</p>
+<h1>答题练习</h1>
+<p class="intro">请选择练习类型。页面支持手机答题，答错可重选，答对后显示参考答案。</p>
+<div class="cards">
+<a class="card single" href="single.html">
+<span class="icon">单</span>
+<h2>单选题练习</h2>
+<p>共 101 题，每题只有一个正确选项。答对锁定并显示参考答案与教材页码。</p>
+<span class="go">开始做单选题 →</span>
+</a>
+<a class="card multi" href="multi.html">
+<span class="icon">多</span>
+<h2>多选题练习</h2>
+<p>完整 50 题，答对锁定并显示解析，答错可重新勾选再提交。</p>
+<span class="go">开始做多选题 →</span>
+</a>
+</div>
+<p class="foot">也可以收藏各自页面直达：/quiz/single.html 和 /quiz/multi.html。</p>
+</main>
+</body>
+</html>
