@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多选题练习 · 完整50题（答错可重选）</title>
+<style>
+* { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body { background: linear-gradient(145deg, #f0f7ff 0%, #dce8f5 100%); min-height: 100vh; margin: 0; padding: 2rem 1rem; display: flex; justify-content: center; align-items: flex-start; }
+.quiz-container { max-width: 920px; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 2.5rem; box-shadow: 0 25px 40px -12px rgba(0,20,40,0.35); padding: 2rem 2rem 2.5rem; border: 1px solid rgba(255,255,255,0.7); }
+h1 { font-weight: 600; font-size: 1.8rem; margin-top: 0; margin-bottom: 0.25rem; color: #0b2b44; display: flex; align-items: center; gap: 0.5rem; }
+h1::before { content: "☑️"; font-size: 1.8rem; }
+.subtitle { color: #4a627a; margin-bottom: 1.2rem; font-size: 0.95rem; border-left: 4px solid #4f9cf9; padding: 0.7rem 1rem; background: #f0f7ff; border-radius: 0 1rem 1rem 0; line-height: 1.5; }
+.mode-bar { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+.mode-btn { padding: 0.55rem 1.6rem; border-radius: 2rem; border: 1.5px solid #cbdbe9; background: white; font-weight: 600; color: #20507a; cursor: pointer; transition: all 0.15s; font-size: 0.9rem; }
+.mode-btn.active { background: #2b7ed9; border-color: #2b7ed9; color: white; box-shadow: 0 4px 10px rgba(43,126,217,0.3); }
+.mode-btn:hover:not(.active) { background: #eef5fd; border-color: #8bb6e8; }
+.question-item { background: white; border-radius: 1.5rem; padding: 1.5rem 1.8rem; margin-bottom: 1.5rem; box-shadow: 0 6px 14px rgba(0,20,30,0.05); border: 1px solid #e2eaf2; }
+.question-item.correct-highlight { border-left: 6px solid #1e9e5a; border-radius: 1.5rem 0.8rem 0.8rem 1.5rem; }
+.question-item.wrong-highlight { border-left: 6px solid #d94e4e; border-radius: 1.5rem 0.8rem 0.8rem 1.5rem; }
+.question-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 1rem; color: #0a1e2e; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+.question-number { background: #4f9cf9; color: white; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.8rem; border-radius: 2rem; white-space: nowrap; }
+.options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+.option { display: flex; align-items: center; gap: 0.9rem; padding: 0.75rem 1.2rem; background: #f9fcff; border: 1.5px solid #dbe6f0; border-radius: 2rem; cursor: pointer; transition: all 0.15s; font-size: 0.95rem; color: #1c3b5a; user-select: none; }
+.option:hover { background: #eef5fd; border-color: #8bb6e8; }
+.option.selected { background: #e1efff; border-color: #2b7ed9; box-shadow: 0 0 0 1px #2b7ed9; }
+.option.selected.correct-option { background: #d6f0e0; border-color: #1e9e5a; box-shadow: 0 0 0 1px #1e9e5a; }
+.option.selected.wrong-option { background: #ffe1e1; border-color: #d94e4e; box-shadow: 0 0 0 1px #d94e4e; }
+.option.locked { cursor: default; opacity: 0.85; }
+.option.locked:hover { background: #f9fcff; border-color: #dbe6f0; }
+.option.locked.selected:hover { background: #e1efff; border-color: #2b7ed9; }
+.option input[type="checkbox"] { appearance: none; width: 1.1rem; height: 1.1rem; border: 2px solid #abbacb; border-radius: 4px; margin: 0; flex-shrink: 0; }
+.option input[type="checkbox"]:checked { border-color: #2b7ed9; background: #2b7ed9; box-shadow: inset 0 0 0 2px white; }
+.option input:disabled { opacity: 0.5; }
+.opt-letter { font-weight: 700; color: #20507a; min-width: 1.2rem; }
+.submit-multi { margin-top: 0.6rem; padding: 0.55rem 1.8rem; border-radius: 2rem; border: none; background: #2b7ed9; color: white; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+.submit-multi:hover { background: #1a5fb4; }
+.feedback { font-size: 0.9rem; margin-top: 0.6rem; padding: 0.55rem 1rem; border-radius: 2rem; font-weight: 500; display: inline-block; }
+.feedback.correct { background: #e2f3e9; color: #0b6e3e; }
+.feedback.wrong { background: #ffebeb; color: #a12b2b; }
+.explanation { font-size: 0.88rem; margin-top: 0.7rem; color: #3b5d7c; background: #f3f9ff; padding: 0.7rem 1.2rem; border-radius: 1.2rem; border-left: 4px solid #4f9cf9; line-height: 1.5; }
+.explanation.hidden { display: none; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 1rem; gap: 1rem; }
+.reset-btn { background: white; border: 1.5px solid #cbdbe9; padding: 0.7rem 2rem; border-radius: 3rem; font-weight: 600; color: #20507a; cursor: pointer; font-size: 0.95rem; }
+.reset-btn:hover { background: #e4effa; border-color: #7fa6cc; }
+.score-badge { background: #20507a; color: white; padding: 0.4rem 1.4rem; border-radius: 3rem; font-weight: 600; font-size: 0.9rem; }
+@media (max-width: 600px) { .quiz-container { padding: 1.5rem 1rem; } .question-item { padding: 1.2rem; } .option { padding: 0.6rem 1rem; font-size: 0.9rem; } }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+<h1>多选题练习（50题）</h1>
+<div class="subtitle">提交答案后判断：答对即锁定并显示解析；答错可重新勾选再提交。得分仅首次提交答对计入。</div>
+
+<div class="mode-bar">
+<button class="mode-btn active" id="modeSeqBtn">📋 顺序出题</button>
+<button class="mode-btn" id="modeRandBtn">🔀 随机出题</button>
+</div>
+
+<div id="quizList"></div>
+<div class="toolbar">
+<button class="reset-btn" id="resetAllBtn">⟲ 重新开始</button>
+<span class="score-badge" id="scoreDisplay">得分: 0 / 50</span>
+</div>
+</div>
+
+<script>
+(function() {
+    const DEFAULT_QUESTIONS = [
+        { id: 1, text: "习近平指出：“中国特色社会主义，承载着几代中国共产党人的理想和探索，寄托着无数仁人志士的意愿和期盼，凝聚着千千万万革命先烈的奋斗和牺牲，凝聚着全国各族人民的奋斗和实践，是近代以来（ ）。”", options: ["中国社会发展的必然选择", "历史和人民的选择", "中国道路的必然选择", "社会进步发展的选择"], correct: [0, 1], explanation: "中国特色社会主义是中国社会发展的必然选择，是历史和人民的选择。" },
+        { id: 2, text: "实现中华民族伟大复兴的中国梦，本质是（ ）。", options: ["国家富强", "民族振兴", "人民幸福", "世界大同"], correct: [0, 1, 2], explanation: "中国梦的本质是国家富强、民族振兴、人民幸福。" },
+        { id: 3, text: "习近平新时代中国特色社会主义思想坚持（ ），一切从实际出发，着眼解决新时代改革开放和中国式现代化建设的实际问题，不断回答中国之问、世界之问、人民之问、时代之问，作出符合中国实际和时代要求的正确回答，得出符合客观规律的科学认识，是最现实、最鲜活的中国化时代化的马克思主义。", options: ["解放思想", "实事求是", "与时俱进", "求真务实"], correct: [0, 1, 2, 3], explanation: "坚持解放思想、实事求是、与时俱进、求真务实。" },
+        { id: 4, text: "“六个必须坚持”相互联系、彼此支撑，贯通了（ ），赋予了马克思主义世界观和方法论以新的时代内涵，彰显了习近平新时代中国特色社会主义思想的理论品格和鲜明特征。", options: ["认识论和实践论", "马克思主义基本原理", "唯物论和辩证法", "真理论和价值论"], correct: [0, 2, 3], explanation: "贯通了认识论和实践论、唯物论和辩证法、真理论和价值论。" },
+        { id: 5, text: "党的二十大进一步明确，全面建成社会主义现代化强国总的战略安排是（ ）。", options: ["从2017年到2037年基本实现社会主义现代化", "从2037年到本世纪中叶把我国建成富强民主文明和谐美丽的社会主义现代化强国", "从2020年到2035年基本实现社会主义现代化", "从2035年到本世纪中叶把我国建成富强民主文明和谐美丽的社会主义现代化强国"], correct: [2, 3], explanation: "从2020年到2035年基本实现社会主义现代化；从2035年到本世纪中叶把我国建成富强民主文明和谐美丽的社会主义现代化强国。" },
+        { id: 6, text: "从2020年到2035年，基本实现社会主义现代化的目标要求（ ）。", options: ["在经济建设方面，我国经济实力、科技实力将大幅跃升，跻身创新型国家前列", "在政治建设方面，人民平等参与、平等发展权利得到充分保障，法治国家、法治政府、法治社会基本建成，各方面制度更加完善，国家治理体系和治理能力现代化基本实现", "在文化建设方面，社会文明程度达到新的高度，国家文化软实力显著增强，中华文化影响更加广泛深入", "在生态文明建设方面，生态环境根本好转，美丽中国目标基本实现"], correct: [0, 1, 2, 3], explanation: "以上均为2035年基本实现社会主义现代化的目标要求。" },
+        { id: 7, text: "（ ）是社会主义现代化的根本要求。", options: ["人民当家作主", "物质富足", "精神富有", "共同富裕"], correct: [1, 2], explanation: "物质富足、精神富有是社会主义现代化的根本要求。" },
+        { id: 8, text: "中国式现代化必须始终高举（ ）旗帜，奉行互利共赢的开放战略，为广大发展中国家提供力所能及的支持和帮助，以中国新发展为世界提供新机遇。", options: ["和平", "发展", "合作", "共赢"], correct: [0, 1, 2, 3], explanation: "高举和平、发展、合作、共赢旗帜。" },
+        { id: 9, text: "根据国防和军队现代化新“三步走”战略安排，到2035年我国要基本实现国防和军队现代化。这一步的关键是实现（ ）。", options: ["军事理论现代化", "军队组织形态现代化", "军事人员现代化", "武器装备现代化"], correct: [0, 1, 2, 3], explanation: "关键是实现军事理论现代化、军队组织形态现代化、军事人员现代化、武器装备现代化。" },
+        { id: 10, text: "推进中国式现代化是一个系统工程，需要统筹兼顾、系统谋划、整体推进，正确处理好顶层设计与实践探索、战略与策略、守正与创新、（ ）等一系列重大关系。", options: ["效率与公平", "活力与秩序", "自立自强与对外开放", "封闭与开放"], correct: [0, 1, 2], explanation: "正确处理好效率与公平、活力与秩序、自立自强与对外开放等一系列重大关系。" },
+        { id: 11, text: "新发展阶段，我国经济发展的质量、效率、动力将发生重大变化，要以深化供给侧结构性改革为主线，加快经济结构优化升级（ ）。", options: ["提升科技创新能力", "深化改革开放", "加快绿色发展", "参与全球经济治理体系变革"], correct: [0, 1, 2, 3], explanation: "以上均为加快经济结构优化升级的举措。" },
+        { id: 12, text: "现代化强国，必定是（ ）。", options: ["教育强国", "科技强国", "人才强国", "经济强国"], correct: [0, 1, 2], explanation: "现代化强国必定是教育强国、科技强国、人才强国。" },
+        { id: 13, text: "民主是全人类共同价值，是人类政治文明发展的成果。民主是（ ）。", options: ["历史的", "具体的", "固定不变的", "不断发展的"], correct: [0, 1, 3], explanation: "民主是历史的、具体的、不断发展的，不是固定不变的。" },
+        { id: 14, text: "关于政治和法治的关系，下列说法正确的是（ ）。", options: ["法治要脱离政治的影响，才能确保公平正义", "法治当中有政治，没有脱离政治的法治", "政治和法治相互依存，相互作用，密不可分", "党和法的关系是政治和法治关系的集中反映"], correct: [1, 2, 3], explanation: "法治当中有政治，没有脱离政治的法治；政治和法治相互依存、相互作用、密不可分；党和法的关系是政治和法治关系的集中反映。" },
+        { id: 15, text: "保护生态环境必须依靠制度、依靠法治，要做到（ ）。", options: ["实行最严格的生态环境保护制度", "全面建立资源高效利用制度", "严明生态环境保护责任制度", "严格执行制度"], correct: [0, 1, 2, 3], explanation: "以上均为保护生态环境的制度要求。" },
+        { id: 16, text: "人民军队始终坚持全心全意为人民服务的根本宗旨，优良作风是人民军队鲜明特色和政治优势。下列关于人民军队建设表述正确的有（ ）。", options: ["战斗力是军队建设唯一的根本的标准", "军队是要准备打仗的，一切工作向能打仗、打胜仗聚焦", "军民融合发展是兴国之举、强军之策", "国防建设优先于国家经济建设，经济发展要完全服从国防"], correct: [0, 1, 2], explanation: "战斗力是唯一的根本的标准；军队要准备打仗；军民融合是兴国之举、强军之策。D项错误，国防建设与经济建设协调发展。" },
+        { id: 17, text: "“一国两制”是中国特色社会主义的伟大创举，在香港、澳门回归后的实践中取得了举世公认的成就，为保持港澳长期繁荣稳定提供制度保障。下列关于“一国两制”的内涵理解正确的有（ ）。", options: ["“一国”是实行“两制”的前提和基础", "港澳特别行政区可以独立行使外交、国防方面的权力", "中央对香港、澳门特别行政区拥有全面管治权", "香港、澳门的高度自治权来源于中央授予，并非港澳固有权力"], correct: [0, 2, 3], explanation: "“一国”是前提和基础；中央拥有全面管治权；高度自治权来源于中央授予。B项错误，外交、国防权力属于中央。" },
+        { id: 18, text: "全面从严治党是新时代党的自我革命的伟大实践。全面从严治党（ ）。", options: ["核心是加强党的领导", "基础在全面", "关键在严", "要害在治"], correct: [0, 1, 2, 3], explanation: "全面从严治党，核心是加强党的领导，基础在全面，关键在严，要害在治。" },
+        { id: 19, text: "中国特色社会主义之所以是社会主义，究其根本就在于（ ）。", options: ["坚持科学社会主义基本原则", "坚持中国共产党领导", "坚持以人民为中心", "坚持深化改革开放"], correct: [0, 1, 2], explanation: "根本在于坚持科学社会主义基本原则、坚持中国共产党领导、坚持以人民为中心。" },
+        { id: 20, text: "坚持人民立场就要（ ）。", options: ["热爱人民", "尊重人民", "回报人民", "敬畏人民"], correct: [0, 1, 3], explanation: "坚持人民立场就要热爱人民、尊重人民、敬畏人民。" },
+        { id: 21, text: "人民行使国家权力的机关是（ ）。", options: ["全国人民代表大会", "中央人民政府", "地方各级人民代表大会", "地方各级人民政府"], correct: [0, 2], explanation: "人民行使国家权力的机关是全国人民代表大会和地方各级人民代表大会。" },
+        { id: 22, text: "社会治理是国家治理的重要领域，推进社会治理现代化是推进国家治理体系和治理能力现代化的重要内容。新时代加强和创新社会治理，要求坚持（ ）。", options: ["系统治理", "依法治理", "综合治理", "源头治理"], correct: [0, 1, 2, 3], explanation: "坚持系统治理、依法治理、综合治理、源头治理。" },
+        { id: 23, text: "总体国家安全观强调提高防范化解重大风险能力，我们应该坚持的思维是（ ）。", options: ["发散思维", "底线思维", "极限思维", "法治思维"], correct: [1, 2], explanation: "坚持底线思维、极限思维。" },
+        { id: 24, text: "根据国防和军队现代化新“三步走”战略安排，到2035年我国要基本实现国防和军队现代化。这一步的关键是实现（ ）。", options: ["军事理论现代化", "军队组织形态现代化", "军事人员现代化", "武器装备现代化"], correct: [0, 1, 2, 3], explanation: "关键是实现军事理论现代化、军队组织形态现代化、军事人员现代化、武器装备现代化。" },
+        { id: 25, text: "“一国两制”是党领导人民实现祖国和平统一的一项重要制度，是国家的一项基本国策。“一国两制”的根本宗旨是（ ）。", options: ["维护国家主权、安全、发展利益", "保持香港、澳门长期繁荣稳定", "维护台海和平稳定", "增强中华儿女对伟大祖国的认同感"], correct: [0, 1], explanation: "“一国两制”的根本宗旨是维护国家主权、安全、发展利益，保持香港、澳门长期繁荣稳定。" },
+        { id: 26, text: "党的政治建设是党的根本性建设。党的政治建设的首要任务是（ ）。", options: ["保证全党服从中央", "时刻保持解决大党独有难题的清醒和坚定", "维护党中央权威和集中统一领导", "以伟大自我革命引领伟大社会革命"], correct: [0, 2], explanation: "党的政治建设的首要任务是保证全党服从中央，维护党中央权威和集中统一领导。" },
+        { id: 27, text: "科技自立自强是国家强盛之基、安全之要。要打赢关键核心技术攻坚战，这是因为（ ）。", options: ["关键核心技术是要不来、买不来、讨不来的", "关键核心技术是国之重器", "关键核心技术必须掌握在自己手中", "从根本上保障国家经济安全、国防安全和其他安全"], correct: [0, 1, 2, 3], explanation: "以上均为打赢关键核心技术攻坚战的原因。" },
+        { id: 28, text: "坚持人民至上，是我们党百年奋斗的宝贵经验。面对改革发展稳定各项任务，践行人民至上理念，要求我们（ ）。", options: ["始终把人民利益放在第一位", "尊重人民首创精神", "坚持人民主体地位", "一切决策都由群众直接投票决定"], correct: [0, 1, 2], explanation: "践行人民至上理念要求始终把人民利益放在第一位、尊重人民首创精神、坚持人民主体地位。D项错误，决策需依法依规。" },
+        { id: 29, text: "走中国特色社会主义政治发展道路，必须（ ）。", options: ["坚持党的领导", "坚持人民当家作主", "坚持依法治国", "全面深化改革"], correct: [0, 1, 2], explanation: "走中国特色社会主义政治发展道路，必须坚持党的领导、人民当家作主、依法治国有机统一。" },
+        { id: 30, text: "全过程人民民主的提出、实践和发展，鲜明展示了我们党始终高举人民民主旗帜、实现人民当家作主的坚定立场，深刻彰显了我国人民民主的鲜明特色和显著优势，实现了（ ）相统一。", options: ["过程民主和成果民主", "程序民主和实质民主", "直接民主和间接民主", "人民民主和国家意志"], correct: [0, 1, 2, 3], explanation: "实现了过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志相统一。" },
+        { id: 31, text: "全过程人民民主是（ ）的民主。", options: ["全链条", "全方位", "全覆盖", "全直接"], correct: [0, 1, 2], explanation: "全过程人民民主是全链条、全方位、全覆盖的民主。" },
+        { id: 32, text: "全过程人民民主是（ ）的民主。", options: ["最成熟", "最广泛", "最真实", "最管用"], correct: [1, 2, 3], explanation: "全过程人民民主是最广泛、最真实、最管用的民主。" },
+        { id: 33, text: "加强人民当家作主制度保障，要不断坚持和完善我国根本政治制度、基本政治制度、重要政治制度，构建多样、畅通、有序的民主渠道，有效保证（ ）相统一。", options: ["多党派合作", "党的主张", "国家意志", "人民意愿"], correct: [1, 2, 3], explanation: "有效保证党的主张、国家意志、人民意愿相统一。" },
+        { id: 34, text: "铸牢中华民族共同体意识，就是要引导各族人民牢固树立（ ）的共同体理念。", options: ["休戚与共", "荣辱与共", "生死与共", "命运与共"], correct: [0, 1, 2, 3], explanation: "牢固树立休戚与共、荣辱与共、生死与共、命运与共的共同体理念。" },
+        { id: 35, text: "加强和促进海内外中华儿女大团结，要辩证把握好哪些方面的关系？（ ）", options: ["把握好固守圆心和扩大共识的关系", "把握好潜绩和显绩的关系", "把握好原则性和灵活性的关系", "把握好团结和斗争的关系"], correct: [0, 1, 2, 3], explanation: "要辩证把握好固守圆心和扩大共识、潜绩和显绩、原则性和灵活性、团结和斗争的关系。" },
+        { id: 36, text: "全面依法治国是（ ）。", options: ["治理国家的一场深刻革命，关系党执政兴国，关系人民幸福安康", "完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化的重要方面", "坚持和发展中国特色社会主义的本质要求和重要保障", "“四个全面”战略布局之一"], correct: [0, 1, 2, 3], explanation: "以上均为全面依法治国的定位。" },
+        { id: 37, text: "中国特色社会主义法治道路的核心要义是（ ）。", options: ["坚持党的领导", "坚持中国特色社会主义制度", "贯彻中国特色社会主义法治理论", "坚持社会主义根本制度"], correct: [0, 1, 2], explanation: "核心要义是坚持党的领导，坚持中国特色社会主义制度，贯彻中国特色社会主义法治理论。" },
+        { id: 38, text: "走中国特色社会主义法治道路，必须长期坚持以下哪些基本原则（ ）。", options: ["坚持中国共产党的领导", "坚持以人民为中心", "坚持法律面前人人平等", "坚持依法治国与以德治国相结合", "坚持从中国实际出发"], correct: [0, 1, 2, 3, 4], explanation: "以上五项均为走中国特色社会主义法治道路必须长期坚持的基本原则。" },
+        { id: 39, text: "要坚持（ ）相结合，实现法治和德治相辅相成、相得益彰。", options: ["依法治国", "协同发展", "全面发展", "以德治国"], correct: [0, 3], explanation: "坚持依法治国和以德治国相结合。" },
+        { id: 40, text: "关于政治和法治的关系，下列说法正确的是（ ）。", options: ["法治要脱离政治的影响，才能确保公平正义", "法治当中有政治，没有脱离政治的法治", "政治和法治相互依存，相互作用，密不可分", "党和法的关系是政治和法治关系的集中反映"], correct: [1, 2, 3], explanation: "法治当中有政治，没有脱离政治的法治；政治和法治相互依存、相互作用、密不可分；党和法的关系是政治和法治关系的集中反映。" },
+        { id: 41, text: "全面依法治国必须正确处理（ ）的关系。", options: ["政治和法治", "改革和法治", "依法治国和以德治国", "依法治国和依规治党"], correct: [0, 1, 2, 3], explanation: "必须正确处理政治和法治、改革和法治、依法治国和以德治国、依法治国和依规治党的关系。" },
+        { id: 42, text: "坚持依宪治国、依宪执政，就必须（ ）。", options: ["坚持宪法确定的中国共产党领导地位不动摇", "坚持宪法确定的人民民主专政的国体和人民代表大会的政体不动摇", "坚持走“宪政”道路不动摇", "学习西方“三权鼎立”制度"], correct: [0, 1], explanation: "坚持宪法确定的中国共产党领导地位不动摇，坚持宪法确定的人民民主专政的国体和人民代表大会的政体不动摇。C、D项错误。" },
+        { id: 43, text: "更好推进中国特色社会主义法治体系建设，必须加快形成（ ）。", options: ["完备的法律规范体系", "高效的法治实施体系", "严密的法治监督体系", "有力的法治保障体系", "完善的党内法规体系"], correct: [0, 1, 2, 3, 4], explanation: "加快形成完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系、完善的党内法规体系。" },
+        { id: 44, text: "法治中国建设的工作布局是（ ）。", options: ["坚持依法治国、依法执政、依法行政共同推进", "坚持法治国家、法治政府、法治社会一体建设", "坚持统筹推进国内法治和涉外法治", "协商民主和法制宣传一体推进"], correct: [0, 1, 2], explanation: "法治中国建设的工作布局是：坚持依法治国、依法执政、依法行政共同推进，坚持法治国家、法治政府、法治社会一体建设，坚持统筹推进国内法治和涉外法治。" },
+        { id: 45, text: "建设更高水平的法治中国，必须（ ）。", options: ["完善以宪法为核心的中国特色社会主义法律体系", "扎实推进依法行政", "严格公正司法", "加快建设法治社会"], correct: [0, 1, 2, 3], explanation: "以上均为建设更高水平法治中国的举措。" },
+        { id: 46, text: "中华优秀传统文化有很多重要元素，共同塑造出中华文明连续性、（ ）的突出特性。", options: ["创新性", "统一性", "包容性", "和平性"], correct: [0, 1, 2, 3], explanation: "中华文明具有连续性、创新性、统一性、包容性、和平性的突出特性。" },
+        { id: 47, text: "党的十八大以来，我们坚持党要管党、全面从严治党，坚持问题导向，以整治“四风”为突破口，“四风”包括：形式主义、（ ）。", options: ["官僚主义", "享乐主义", "奢靡之风", "利己主义"], correct: [0, 1, 2], explanation: "“四风”包括形式主义、官僚主义、享乐主义、奢靡之风。" },
+        { id: 48, text: "新时代好干部的标准包括信念坚定、（ ）。", options: ["为民服务", "勤政务实", "敢于担当", "清正廉洁"], correct: [0, 1, 2, 3], explanation: "新时代好干部的标准是信念坚定、为民服务、勤政务实、敢于担当、清正廉洁。" },
+        { id: 49, text: "深入推进新时代党的建设新的伟大工程，必须注重系统性整体性协同性，以政治建设为统领持续抓好党的各方面建设。发挥党的政治建设的统领性作用，必须（ ）。", options: ["把准政治方向", "站稳政治立场", "营造良好政治生态", "提高政治能力"], correct: [0, 1, 2, 3], explanation: "发挥党的政治建设的统领性作用，必须把准政治方向、站稳政治立场、营造良好政治生态、提高政治能力。" },
+        { id: 50, text: "坚持思想建党、理论强党，坚持加强马克思主义武装，使全党始终保持统一的思想、坚定的意志、协调的行动、强大的战斗力，是党的事业发展的重要法宝。加强思想建设是（ ）。", options: ["坚守理想信念、坚定革命意志的前提", "保持政治上清醒坚定、行动上团结统一的要求", "贯彻党的理论和路线方针政策、推进党和国家事业发展的重要保障", "我们党最大的优势、最鲜明的品格"], correct: [0, 1, 2], explanation: "加强思想建设是坚守理想信念、坚定革命意志的前提，是保持政治上清醒坚定、行动上团结统一的要求，是贯彻党的理论和路线方针政策、推进党和国家事业发展的重要保障。" }
+    ];
+
+    const STORAGE_KEY = 'multiple_quiz_abcd_v1';
+    let questions = [];
+    let mode = 'seq';
+    let displayOrder = [];
+    let userAnswers = {};
+    let answered = {};
+    let firstTryCorrect = {};
+
+    const quizListEl = document.getElementById('quizList');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const seqBtn = document.getElementById('modeSeqBtn');
+    const randBtn = document.getElementById('modeRandBtn');
+
+    function loadQuestions() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length) { questions = parsed; return; }
+            }
+        } catch (e) {}
+        questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    }
+
+    function saveQuestions() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(questions)); } catch (e) {}
+    }
+
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function buildDisplayOrder() {
+        displayOrder = mode === 'seq' ? questions.map(q => q.id) : shuffle(questions.map(q => q.id));
+    }
+
+    function getDisplayQuestions() {
+        return displayOrder.map(id => questions.find(q => q.id === id)).filter(Boolean);
+    }
+
+    function calculateScore() {
+        let score = 0;
+        getDisplayQuestions().forEach(q => { if (firstTryCorrect[q.id]) score++; });
+        return score;
+    }
+
+    function updateScoreDisplay() {
+        const total = getDisplayQuestions().length;
+        scoreDisplay.textContent = `得分: ${calculateScore()} / ${total}`;
+    }
+
+    function escapeHtml(s) {
+        return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    }
+
+    function arraysEqual(a, b) {
+        if (a.length !== b.length) return false;
+        const sa = a.slice().sort((x, y) => x - y);
+        const sb = b.slice().sort((x, y) => x - y);
+        return sa.every((v, i) => v === sb[i]);
+    }
+
+    function renderQuestion(q, displayIdx) {
+        const isAnswered = answered[q.id];
+        const selectedArr = userAnswers[q.id] || [];
+        const isCorrect = isAnswered && arraysEqual(selectedArr, q.correct);
+
+        let cardClass = 'question-item';
+        if (isAnswered) cardClass += isCorrect ? ' correct-highlight' : ' wrong-highlight';
+        else if (selectedArr.length > 0 && q.__lastWrong) cardClass += ' wrong-highlight';
+
+        let optionsHtml = '';
+        q.options.forEach((optText, optIdx) => {
+            const letter = String.fromCharCode(65 + optIdx);
+            let optionClass = 'option';
+            let checked = selectedArr.includes(optIdx);
+            if (isAnswered) {
+                if (checked) {
+                    optionClass += ' selected';
+                    optionClass += q.correct.includes(optIdx) ? ' correct-option' : ' wrong-option';
+                }
+                optionClass += ' locked';
+            } else if (checked) {
+                optionClass += ' selected';
+            }
+            optionsHtml += `<div class="${optionClass}" data-question-id="${q.id}" data-option-index="${optIdx}">
+                <input type="checkbox" value="${optIdx}" ${checked ? 'checked' : ''} ${isAnswered ? 'disabled' : ''}>
+                <span class="opt-letter">${letter}.</span>
+                <span>${escapeHtml(optText)}</span>
+            </div>`;
+        });
+
+        let submitBtnHtml = isAnswered ? '' : `<button class="submit-multi" data-question-id="${q.id}">提交答案</button>`;
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+            const correctStr = q.correct.map(i => String.fromCharCode(65 + i) + '. ' + q.options[i]).join('；');
+            feedbackHtml = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                ${isCorrect ? '✓ 回答正确！' : '✗ 回答错误。正确答案是：' + escapeHtml(correctStr)}
+            </div>`;
+        } else if (q.__lastWrong) {
+            const correctStr = q.correct.map(i => String.fromCharCode(65 + i) + '. ' + q.options[i]).join('；');
+            feedbackHtml = `<div class="feedback wrong">
+                ✗ 回答错误。请重新选择（正确答案是：${escapeHtml(correctStr)}）
+            </div>`;
+        }
+
+        const explanationHtml = `<div class="explanation ${isAnswered ? '' : 'hidden'}">${escapeHtml(q.explanation || '')}</div>`;
+
+        return `<div class="${cardClass}" data-question-id="${q.id}">
+            <div class="question-title">
+                <span class="question-number">第 ${displayIdx + 1} 题</span>
+                <span>${escapeHtml(q.text)}</span>
+            </div>
+            <div class="options">${optionsHtml}</div>
+            ${submitBtnHtml}
+            ${feedbackHtml}
+            ${explanationHtml}
+        </div>`;
+    }
+
+    function renderAll() {
+        const list = getDisplayQuestions();
+        quizListEl.innerHTML = list.map((q, idx) => renderQuestion(q, idx)).join('');
+        updateScoreDisplay();
+    }
+
+    function resetAll() {
+        userAnswers = {};
+        answered = {};
+        firstTryCorrect = {};
+        questions.forEach(q => delete q.__lastWrong);
+        buildDisplayOrder();
+        renderAll();
+    }
+
+    function switchMode(newMode) {
+        if (mode === newMode) return;
+        mode = newMode;
+        seqBtn.classList.toggle('active', mode === 'seq');
+        randBtn.classList.toggle('active', mode === 'rand');
+        resetAll();
+    }
+
+    function handleClick(e) {
+        if (e.target.classList.contains('submit-multi')) {
+            const questionId = parseInt(e.target.dataset.questionId, 10);
+            const q = questions.find(q => q.id === questionId);
+            if (!q || answered[questionId]) return;
+            const arr = userAnswers[questionId] || [];
+            if (arr.length === 0) { alert('请至少选择一个选项'); return; }
+
+            if (arraysEqual(arr, q.correct)) {
+                answered[questionId] = true;
+                if (!firstTryCorrect[questionId]) firstTryCorrect[questionId] = true;
+                delete q.__lastWrong;
+            } else {
+                q.__lastWrong = true;
+            }
+            const oldCard = e.target.closest('.question-item');
+            const displayIdx = displayOrder.indexOf(questionId);
+            const temp = document.createElement('div');
+            temp.innerHTML = renderQuestion(q, displayIdx);
+            oldCard.replaceWith(temp.firstElementChild);
+            updateScoreDisplay();
+            return;
+        }
+
+        const opt = e.target.closest('.option');
+        if (!opt) return;
+        const questionId = parseInt(opt.dataset.questionId, 10);
+        const optionIdx = parseInt(opt.dataset.optionIndex, 10);
+        const q = questions.find(q => q.id === questionId);
+        if (!q || answered[questionId]) return;
+
+        if (!Array.isArray(userAnswers[questionId])) userAnswers[questionId] = [];
+        const arr = userAnswers[questionId];
+        const idx = arr.indexOf(optionIdx);
+        if (idx === -1) arr.push(optionIdx); else arr.splice(idx, 1);
+
+        if (q.__lastWrong) delete q.__lastWrong;
+        const oldCard = opt.closest('.question-item');
+        const displayIdx = displayOrder.indexOf(questionId);
+        const temp = document.createElement('div');
+        temp.innerHTML = renderQuestion(q, displayIdx);
+        oldCard.replaceWith(temp.firstElementChild);
+        updateScoreDisplay();
+    }
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+        resetAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    seqBtn.addEventListener('click', () => switchMode('seq'));
+    randBtn.addEventListener('click', () => switchMode('rand'));
+
+    loadQuestions();
+    buildDisplayOrder();
+    renderAll();
+    quizListEl.addEventListener('click', handleClick);
+})();
+</script>
+</body>
+</html>
